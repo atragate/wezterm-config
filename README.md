@@ -110,3 +110,7 @@ rm ~/.local/share/nautilus-python/extensions/open_in_wezterm.py
 rm ~/.local/share/applications/wezterm.desktop ~/.local/bin/wezterm
 rm ~/.wezterm.lua ~/.config/wezterm/session.lua ~/.config/wezterm/SHORTCUTS.md
 ```
+
+## License
+
+[MIT](LICENSE)
