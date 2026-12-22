@@ -1,0 +1,6 @@
+{
+  "uuid": "raise-wezterm@local",
+  "name": "Raise WezTerm",
+  "description": "Lets the WezTerm launcher bring its window to the front.",
+  "shell-version": ["51"]
+}

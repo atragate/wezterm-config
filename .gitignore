@@ -1,0 +1,3 @@
+*.bak*
+session.json*
+*.appimage

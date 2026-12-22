@@ -1,0 +1,36 @@
+#!/bin/sh
+# Each AppImage launch mounts at a new /tmp path, and WezTerm only hands off to a
+# running GUI with the same executable path. So for "start", reuse the running one.
+if [ "$1" = start ]; then
+    link="$XDG_RUNTIME_DIR/wezterm/wayland-$WAYLAND_DISPLAY-org.wezfurlong.wezterm"
+    sock=$(readlink "$link") && exe=$(readlink "/proc/${sock##*-}/exe")
+    case $exe in
+        */wezterm-gui)
+            if [ -x "$exe" ]; then
+                "$exe" "$@"
+                status=$?
+                # The tab opens in the background; ask GNOME to raise the window.
+                gdbus call --session --dest org.gnome.Shell --object-path /local/RaiseWezTerm \
+                    --method local.RaiseWezTerm.Raise >/dev/null 2>&1
+                exit "$status"
+            fi
+            ;;
+    esac
+fi
+app=${WEZTERM_APPIMAGE:-$HOME/AppImages/wezterm.appimage}
+[ "$1" = start ] || exec "$app" "$@"
+
+# If you close WezTerm yourself (exit, the X button), forget the saved tabs.
+# A reboot, logout or crash keeps them, so they reopen next time.
+session=${WEZTERM_SESSION_FILE:-$HOME/.local/state/wezterm/session.json}
+stamp=$(mktemp)
+"$app" "$@"
+status=$?
+sleep 2
+if [ "$status" = 0 ] && [ "$session" -nt "$stamp" ] && ! pgrep -x wezterm-gui >/dev/null &&
+    [ -S "$XDG_RUNTIME_DIR/$WAYLAND_DISPLAY" ] &&
+    [ "$(systemctl is-system-running)" != stopping ]; then
+    mv -f "$session" "$session.closed"
+fi
+rm -f "$stamp"
+exit "$status"
