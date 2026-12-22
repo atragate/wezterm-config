@@ -1,5 +1,7 @@
 # WezTerm setup
 
+**[Project page](https://atragate.github.io/wezterm-config/)**
+
 A WezTerm configuration that behaves more like Windows Terminal, built for GNOME on Wayland
 with WezTerm running as an AppImage.
 
