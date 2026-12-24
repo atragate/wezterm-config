@@ -13,6 +13,8 @@ put() { # source destination mode
 }
 
 [ -x "$appimage" ] || echo "Warning: $appimage not found. Put the WezTerm AppImage there and make it executable."
+command -v wl-paste >/dev/null 2>&1 ||
+    echo "Warning: wl-clipboard not found, so Ctrl+V cannot paste images. Install it (pacman -S wl-clipboard, apt install wl-clipboard, or dnf install wl-clipboard)."
 
 echo "Installing:"
 put "$repo/wezterm.lua" "$HOME/.wezterm.lua" 644
