@@ -20,7 +20,7 @@ config.line_height = 1.08
 config.initial_cols = 140
 config.initial_rows = 34
 config.window_padding = { left = 16, right = 16, top = 14, bottom = 12 }
-config.window_decorations = 'TITLE|RESIZE'
+config.window_decorations = 'INTEGRATED_BUTTONS|RESIZE'
 config.window_close_confirmation = 'NeverPrompt'
 config.integrated_title_button_style = 'Windows'
 config.use_fancy_tab_bar = true
