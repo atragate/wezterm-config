@@ -43,7 +43,7 @@ config.status_update_interval = 1000
 config.animation_fps = 30
 config.max_fps = 60
 config.inactive_pane_hsb = { saturation = 0.90, brightness = 0.85 }
-config.window_background_opacity = 1.0
+config.window_background_opacity = 0.95
 config.colors = {
   foreground = C.text, background = C.bg,
   cursor_bg = C.accent, cursor_fg = C.bg, cursor_border = C.accent,
