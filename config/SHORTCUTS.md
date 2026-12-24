@@ -14,7 +14,8 @@ A `LEADER` badge shows while it waits. `Ctrl+Space` twice sends `Ctrl+Space` to 
 | Ctrl+Tab / Ctrl+Shift+Tab | Next / previous tab |
 | Ctrl+Alt+1…9 | Select tab |
 | Ctrl+C | Copy the selection, otherwise interrupt |
-| Ctrl+V / Ctrl+Shift+V | Paste |
+| Ctrl+V | Paste; with only an image on the clipboard, passes the key to the program (needs wl-clipboard) |
+| Ctrl+Shift+V | Paste text |
 | Right click | Copy the selection, otherwise paste |
 | Ctrl+click | Open link |
 | Ctrl+Shift+F | Search output |

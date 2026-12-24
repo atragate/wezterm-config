@@ -20,7 +20,7 @@ config.line_height = 1.08
 config.initial_cols = 140
 config.initial_rows = 34
 config.window_padding = { left = 16, right = 16, top = 14, bottom = 12 }
-config.window_decorations = 'INTEGRATED_BUTTONS|RESIZE'
+config.window_decorations = 'TITLE|RESIZE'
 config.window_close_confirmation = 'NeverPrompt'
 config.integrated_title_button_style = 'Windows'
 config.use_fancy_tab_bar = true
@@ -329,6 +329,20 @@ local copy_or_paste = wezterm.action_callback(function(window, pane)
     window:perform_action(act.PasteFrom 'Clipboard', pane)
   end
 end)
+-- Ctrl+V: when the clipboard holds only an image, hand the keypress to the program
+-- (Claude Code and similar read the image themselves); otherwise paste text.
+local smart_paste = wezterm.action_callback(function(window, pane)
+  local ok, out = wezterm.run_child_process { 'wl-paste', '--list-types' }
+  if ok and out:find('image/', 1, true) and not out:find('text/plain', 1, true) then
+    -- Clipboard-manager entries advertise many image formats; offer plain PNG only,
+    -- exactly like a fresh screenshot copy, so the program picks a format it can read.
+    wezterm.run_child_process { 'sh', '-c',
+      'wl-paste --type image/png | wl-copy --type image/png >/dev/null 2>&1' }
+    window:perform_action(act.SendKey { key = 'v', mods = 'CTRL' }, pane)
+  else
+    window:perform_action(act.PasteFrom 'Clipboard', pane)
+  end
+end)
 local copy_or_interrupt = wezterm.action_callback(function(window, pane)
   if window:get_selection_text_for_pane(pane) ~= '' then
     window:perform_action(act.CopyTo 'Clipboard', pane)
@@ -349,7 +363,7 @@ config.keys = {
   { key = 'c', mods = 'CTRL|SHIFT', action = act.CopyTo 'Clipboard' },
   { key = 'c', mods = 'CTRL', action = copy_or_interrupt },
   { key = 'v', mods = 'CTRL|SHIFT', action = act.PasteFrom 'Clipboard' },
-  { key = 'v', mods = 'CTRL', action = act.PasteFrom 'Clipboard' },
+  { key = 'v', mods = 'CTRL', action = smart_paste },
   -- Leave Super+V free for the GPaste clipboard history (Win+V style).
   { key = 'v', mods = 'SUPER', action = act.Nop },
   { key = 'f', mods = 'CTRL|SHIFT', action = act.Search 'CurrentSelectionOrEmptyString' },
