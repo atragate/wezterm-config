@@ -351,7 +351,7 @@ config.keys = {
   { key = 'v', mods = 'CTRL|SHIFT', action = act.PasteFrom 'Clipboard' },
   { key = 'v', mods = 'CTRL', action = act.PasteFrom 'Clipboard' },
   -- Leave Super+V free for the GPaste clipboard history (Win+V style).
-  { key = 'v', mods = 'SUPER', action = act.DisableDefaultAssignment },
+  { key = 'v', mods = 'SUPER', action = act.Nop },
   { key = 'f', mods = 'CTRL|SHIFT', action = act.Search 'CurrentSelectionOrEmptyString' },
   { key = 'p', mods = 'CTRL|SHIFT', action = act.ActivateCommandPalette },
   { key = 'Space', mods = 'CTRL|SHIFT', action = act.ShowLauncherArgs { flags = 'FUZZY|LAUNCH_MENU_ITEMS|TABS|DOMAINS' } },
